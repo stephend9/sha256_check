@@ -2,6 +2,7 @@
 # SHA256 Check - Version 0.1.0
 
 # Check if a file path is provided
+(
 if [ "$#" -ne 1 ]; then
     zenity --error --title="Error" --text="Usage: $0 <file_path>" --width=300
     exit 1
@@ -17,7 +18,9 @@ if [ ! -f "$file_path" ]; then
 fi
 
 # Compute the SHA256 hash
+
 computed_hash=$(sha256sum "$file_path" | awk '{ print $1 }')
+echo "100"
 
 # Prompt the user to enter the expected hash
 expected_hash=$(zenity --entry --title="Verify SHA256 Hash" --text="Enter the expected SHA256 hash (max 64 characters):" --width=550 --entry-text "")
@@ -42,4 +45,4 @@ fi
 
 # Display the computed hash, expected hash, and the result of the comparison
 zenity --info --title="SHA256 Hash Check" --text="Computed SHA256 hash:\n$computed_hash\n\nExpected SHA256 hash:\n$expected_hash\n\n$match_message" --width=550
-
+) | zenity --progress --title="Check SHA256" --text="Computing SHA 256..." --percentage=0 --auto-close --width=300
